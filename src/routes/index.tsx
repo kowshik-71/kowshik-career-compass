@@ -190,12 +190,15 @@ function Index() {
       <main id="main">
         {/* Hero */}
         <section id="home" aria-labelledby="home-title" className="relative overflow-hidden bg-hero">
-          <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:py-32">
-            <div className="min-w-0">
+          <div className="relative mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-5 py-16 sm:gap-x-8 sm:px-8 sm:py-24 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] md:gap-x-12 lg:py-32">
+            <div className="col-span-2 min-w-0 md:col-span-1 md:col-start-1">
               <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-sm text-foreground">
                 <span className="size-2 shrink-0 rounded-full bg-primary-glow" aria-hidden="true" />
                 {profile.availability}
               </p>
+            </div>
+
+            <div className="min-w-0 md:col-start-1">
               <h1
                 id="home-title"
                 className="mt-6 text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl"
@@ -205,6 +208,32 @@ function Index() {
               <p className="mt-4 font-display text-xl font-medium text-primary-glow sm:text-2xl">
                 {profile.title}
               </p>
+            </div>
+
+            {/* Photo: beside the name on every screen size */}
+            <div className="w-28 justify-self-end sm:w-44 md:col-start-2 md:row-span-3 md:row-start-1 md:w-full md:max-w-sm md:justify-self-center">
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-6 rounded-full bg-primary/25 blur-3xl"
+                />
+                <div className="relative rounded-full bg-gradient-primary p-[3px] shadow-glow">
+                  <div className="rounded-full bg-background p-1 sm:p-2">
+                    <img
+                      src={portrait.url}
+                      alt={`Portrait of ${profile.name}`}
+                      width={400}
+                      height={400}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="aspect-square w-full rounded-full object-cover object-[50%_18%]"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="col-span-2 min-w-0 md:col-span-1 md:col-start-1">
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {profile.intro}
               </p>
@@ -250,28 +279,6 @@ function Index() {
                   </a>
                 </li>
               </ul>
-            </div>
-
-            <div className="mx-auto w-full max-w-xs lg:max-w-none">
-              <div className="relative">
-                <div
-                  aria-hidden="true"
-                  className="absolute -inset-6 rounded-full bg-primary/25 blur-3xl"
-                />
-                <div className="relative rounded-full bg-gradient-primary p-[3px] shadow-glow">
-                  <div className="rounded-full bg-background p-2">
-                    <img
-                      src={portrait.url}
-                      alt={`Portrait of ${profile.name}`}
-                      width={400}
-                      height={400}
-                      fetchPriority="high"
-                      decoding="async"
-                      className="aspect-square w-full rounded-full object-cover object-[50%_18%]"
-                    />
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </section>
