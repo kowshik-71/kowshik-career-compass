@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio copy, links and lists live in `src/content/portfolio.ts`; components read from it and never hard-code content. Why: the owner replaces details often, so there must be one place to edit.
+- The site is a single page (`src/routes/index.tsx`) with in-page section anchors. Why: recruiters scan one scrolling page.
