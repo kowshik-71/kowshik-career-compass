@@ -26,7 +26,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-border bg-card p-6 shadow-card sm:p-8"
+      className="panel p-6 sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="grid gap-2">

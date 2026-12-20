@@ -15,8 +15,11 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/kowshikkumar21",
   github: "https://github.com/kowshik-71",
   resume: "https://drive.google.com/file/d/16SXACqkOvGsVZIkROeTkgw-JaG9Ld8Xm/view?usp=sharing",
+  availability: "Open to internships and entry-level software developer roles",
   intro:
-    "Computer Science student building practical applications with Python, JavaScript and MySQL. I'm looking for internships and entry-level software developer roles where I can solve real problems and keep growing.",
+    "I'm a B.Tech student who enjoys turning ideas into clean, reliable software. I'm looking for a team where I can contribute from day one, learn quickly from experienced engineers, and grow into a strong developer.",
+  linkedinLabel: "linkedin.com/in/kowshikkumar21",
+  githubLabel: "github.com/kowshik-71",
   tagline: "Building practical software, one project at a time.",
 };
 
@@ -38,7 +41,17 @@ export const about = {
   ],
   education: "B.Tech in Computer Science and Engineering, Sir C R Reddy College of Engineering",
   interests: ["Full-Stack Development", "Python", "Web Technologies"],
+  strengths: ["Teamwork", "Adaptability"],
   careerGoal: "Software Developer",
+};
+
+/** The short line shown under each section title. */
+export const sectionIntros = {
+  skills: "Grouped by area so you can scan quickly.",
+  projects: "Each project lists the problem it solves, how it works and the tools behind it.",
+  certifications: "Certifications, workshops and internship experience.",
+  contact:
+    "I'm open to internships and entry-level software developer roles. The quickest way to reach me is by email.",
 };
 
 export type SkillIcon = "code" | "frontend" | "backend" | "database" | "tools" | "concepts";

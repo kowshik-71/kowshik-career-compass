@@ -1,24 +1,49 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Download, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { navLinks, profile } from "@/content/portfolio";
+import { cn } from "@/lib/utils";
+
+/** Highlights the menu link of the section currently on screen. */
+function useActiveSection() {
+  const [active, setActive] = useState("#home");
+
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.querySelector(link.href))
+      .filter((element): element is Element => element !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    for (const section of sections) observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  return active;
+}
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-lg">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <a
           href="#home"
-          className="flex min-w-0 items-center gap-3 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           aria-label={`${profile.name} — back to top`}
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-primary/50 bg-secondary font-display text-sm font-bold text-gradient">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full border border-primary/50 bg-primary/10 font-display text-sm font-bold text-gradient">
             {profile.initials}
           </span>
-          <span className="truncate font-display text-sm font-semibold tracking-tight">
+          <span className="truncate font-display text-sm font-semibold sm:text-base lg:hidden xl:inline">
             {profile.shortName}
           </span>
         </a>
@@ -29,7 +54,13 @@ export function SiteNav() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="rounded-full px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-current={active === link.href ? "true" : undefined}
+                  className={cn(
+                    "rounded-lg px-3 py-2 text-sm transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+                    active === link.href
+                      ? "bg-secondary text-foreground"
+                      : "text-muted-foreground",
+                  )}
                 >
                   {link.label}
                 </a>
@@ -48,8 +79,8 @@ export function SiteNav() {
           </Button>
           <Button
             variant="soft"
-            size="icon-lg"
-            className="rounded-full lg:hidden"
+            size="icon"
+            className="rounded-xl lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -72,7 +103,12 @@ export function SiteNav() {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 text-base text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  className={cn(
+                    "block rounded-lg px-3 py-3 text-base transition-colors hover:text-foreground",
+                    active === link.href
+                      ? "bg-secondary text-foreground"
+                      : "text-muted-foreground",
+                  )}
                 >
                   {link.label}
                 </a>
