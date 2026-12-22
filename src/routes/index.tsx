@@ -345,6 +345,14 @@ function Index() {
             {projects.map((project) => (
               <li key={project.title}>
                 <article className="panel flex h-full flex-col p-6 hover:-translate-y-1">
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    loading="lazy"
+                    width={1200}
+                    height={675}
+                    className="mb-5 aspect-video w-full rounded-xl border border-border object-cover"
+                  />
                   <h3 className="text-xl font-semibold">{project.title}</h3>
 
                   <div className="mt-4 rounded-xl border border-border bg-secondary/50 p-4">

@@ -3,6 +3,9 @@
  * Edit a value here and the page updates; add an item to a list to add a card.
  */
 
+import employeeRecordImage from "@/assets/employee-record-system.webp.asset.json";
+import webFileSyndicateImage from "@/assets/web-file-syndicate.webp.asset.json";
+
 export const profile = {
   name: "Ramisetti Kowshik Kumar",
   shortName: "Kowshik Kumar",
@@ -67,6 +70,9 @@ export const skillGroups: { category: string; icon: SkillIcon; skills: string[] 
 
 export type Project = {
   title: string;
+  /** Picture shown at the top of the card, and its description for screen readers. */
+  image: string;
+  imageAlt: string;
   problem: string;
   description: string;
   features: string[];
@@ -81,6 +87,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "Employee Record System",
+    image: employeeRecordImage.url,
+    imageAlt: "Illustration of a database beside a grid of employee record cards",
     problem: "Eliminates manual tracking errors and slow searches for HR teams.",
     description:
       "A Python and MySQL app that lets users quickly add, view, update, and delete employee records.",
@@ -92,16 +100,18 @@ export const projects: Project[] = [
     technologies: ["Python", "MySQL", "SQL"],
   },
   {
-    title: "Password Strength Checker",
-    problem: "Helps everyday users avoid weak passwords that are easy to hack.",
+    title: "Web File Syndicate",
+    image: webFileSyndicateImage.url,
+    imageAlt: "Illustration of image, document and slide files being converted and compressed",
+    problem: "Helps users avoid switching between multiple cluttered sites for daily file tasks.",
     description:
-      "A Python tool that analyzes password security in real time by checking length, character variety, and overall complexity.",
+      "A full-stack web studio that converts, compresses, and organizes images, PDFs, and documents in real time with live full-screen previews.",
     features: [
-      "Length and character validation (uppercase, numbers, symbols)",
-      "Instant strength scoring",
-      "Actionable feedback for stronger passwords",
+      "Exact KB/MB image compression, format conversion, collages, and filters",
+      "Two-way PDF conversions (Word, PPT, Images), merging, and page editing",
+      "Live full-screen output preview and instant session downloads",
     ],
-    technologies: ["Python", "Regular Expressions (re)", "CLI / String Manipulation"],
+    technologies: ["Python & Flask", "Pillow, PyMuPDF & PyPDF", "HTML5, CSS3 & JavaScript"],
   },
 ];
 
